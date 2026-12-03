@@ -14,18 +14,22 @@ var x = setInterval(function () {
   }
 }, 1000);
 
-let vid = document.getElementById("background-video");
-vid.playbackRate = 0.6;
+var vid = document.getElementById("background-video");
+if (vid) {
+  vid.playbackRate = 0.6;
+}
 
-setInterval(() => {
-  const logo = document.getElementById("logo");
+setInterval(function () {
+  var logo = document.getElementById("logo");
   if (!logo) return;
   logo.classList.add("logo-animate");
-  setTimeout(() => logo.classList.remove("logo-animate"), 5000);
+  setTimeout(function () {
+    logo.classList.remove("logo-animate");
+  }, 5000);
 }, 30000);
 
-document.addEventListener("DOMContentLoaded", () => {
-  const sponsorImages = [
+document.addEventListener("DOMContentLoaded", function () {
+  var sponsorImages = [
     "./Sponsors/bmw-group.png",
     "./Sponsors/big-belly.png",
     "./Sponsors/cartofisserie.png",
@@ -40,27 +44,28 @@ document.addEventListener("DOMContentLoaded", () => {
     "./Sponsors/pfeiffer-vacuum.png",
     "./Sponsors/saimon.png",
     "./Sponsors/sas.png",
-    "./Sponsors/spartan.png",
+    "./Sponsors/spartan.png"
   ];
 
-  let currentImageIndex = 0;
-  const carousel = document.querySelector(".carousel");
-  const carouselImage = document.getElementById("carousel-image");
-  const AUTO_INTERVAL_MS = 45000;
-  let autoTimer = null;
+  var currentImageIndex = 0;
+  var carousel = document.querySelector(".carousel");
+  var carouselImage = document.getElementById("carousel-image");
+  var AUTO_INTERVAL_MS = 45000;
+  var autoTimer = null;
 
   function showImage(index) {
-    const imagePath = sponsorImages[index];
+    var imagePath = sponsorImages[index];
     if (carousel) {
-      carousel.classList.toggle(
-        "carousel-wide",
-        imagePath === "./Sponsors/bmw-group.png"
-      );
+      if (imagePath === "./Sponsors/bmw-group.png") {
+        carousel.classList.add("carousel-wide");
+      } else {
+        carousel.classList.remove("carousel-wide");
+      }
     }
     carouselImage.src = imagePath;
 
-    carouselImage.onerror = () => {
-      console.error(`Failed to load image: ${imagePath}`);
+    carouselImage.onerror = function () {
+      console.error("Failed to load image: " + imagePath);
       carouselImage.src = "./Sponsors/placeholder.png";
     };
   }
@@ -95,41 +100,47 @@ document.addEventListener("DOMContentLoaded", () => {
   showImage(currentImageIndex);
   startAutoAdvance();
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") {
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.keyCode === 39) {
       nextImage();
       resetAutoAdvance();
-    } else if (e.key === "ArrowLeft") {
+    } else if (e.key === "ArrowLeft" || e.keyCode === 37) {
       prevImage();
       resetAutoAdvance();
     }
   });
 
-  const prevBtn = document.getElementById("carousel-prev");
-  const nextBtn = document.getElementById("carousel-next");
+  var prevBtn = document.getElementById("carousel-prev");
+  var nextBtn = document.getElementById("carousel-next");
 
   if (prevBtn) {
-    prevBtn.addEventListener("click", () => {
+    prevBtn.addEventListener("click", function () {
       prevImage();
       resetAutoAdvance();
     });
   }
   if (nextBtn) {
-    nextBtn.addEventListener("click", () => {
+    nextBtn.addEventListener("click", function () {
       nextImage();
       resetAutoAdvance();
     });
   }
 
-  const topLogos = document.querySelectorAll(".top-logo");
+  var topLogos = document.querySelectorAll(".top-logo");
+
+  function animateSingleLogo(logo, delay) {
+    setTimeout(function () {
+      logo.classList.add("logo-animate");
+      setTimeout(function () {
+        logo.classList.remove("logo-animate");
+      }, 5000);
+    }, delay);
+  }
 
   function animateTopLogos() {
-    topLogos.forEach((logo, index) => {
-      setTimeout(() => {
-        logo.classList.add("logo-animate");
-        setTimeout(() => logo.classList.remove("logo-animate"), 5000);
-      }, index * 600);
-    });
+    for (var i = 0; i < topLogos.length; i++) {
+      animateSingleLogo(topLogos[i], i * 600);
+    }
   }
 
   setInterval(animateTopLogos, 600000);

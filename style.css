@@ -21,12 +21,14 @@ body, html {
   position: absolute;
   top: 50%;
   left: 50%;
+  -webkit-transform: translate(-50%, -50%);
   transform: translate(-50%, -50%);
   min-width: 100%;
   min-height: 100%;
   width: auto;
   height: auto;
   object-fit: cover;
+  -webkit-filter: brightness(0.45) contrast(1.2);
   filter: brightness(0.45) contrast(1.2);
   z-index: -1;
 }
@@ -36,14 +38,18 @@ body, html {
   position: absolute;
   top: 20%;
   left: 50%;
+  -webkit-transform: translate(-50%, 0);
   transform: translate(-50%, 0);
   width: 800px !important;
   max-width: 85vw !important;
   height: 48vh !important;
   max-height: 520px !important;
   overflow: hidden;
+  display: -webkit-flex;
   display: flex;
+  -webkit-align-items: center;
   align-items: center;
+  -webkit-justify-content: center;
   justify-content: center;
   border-radius: 10px;
 }
@@ -76,19 +82,45 @@ body, html {
     position: absolute;
     top: 75%;
     left: 50%;
+    -webkit-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%);
     font-size: 5.5rem;
     color: white;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
 
+@-webkit-keyframes logoAnimation {
+    0% {
+        -webkit-transform: scale(1);
+        transform: scale(1);
+    }
+    50% {
+        -webkit-transform: scale(1.4);
+        transform: scale(1.4);
+    }
+    100% {
+        -webkit-transform: scale(1);
+        transform: scale(1);
+    }
+}
+
 @keyframes logoAnimation {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.4); }
-    100% { transform: scale(1); }
+    0% {
+        -webkit-transform: scale(1);
+        transform: scale(1);
+    }
+    50% {
+        -webkit-transform: scale(1.4);
+        transform: scale(1.4);
+    }
+    100% {
+        -webkit-transform: scale(1);
+        transform: scale(1);
+    }
 }
 
 .logo-animate {
+    -webkit-animation: logoAnimation 5s infinite;
     animation: logoAnimation 5s infinite;
 }
 
@@ -96,9 +128,13 @@ body, html {
   position: absolute;
   top: 0;
   left: 50%;
+  -webkit-transform: translateX(-50%);
   transform: translateX(-50%);
+  display: -webkit-flex;
   display: flex;
+  -webkit-justify-content: center;
   justify-content: center;
+  -webkit-align-items: center;
   align-items: center;
   gap: 20px; 
   width: 100%;
@@ -110,21 +146,41 @@ body, html {
   margin: 0px 60px !important;
   width: 200px !important;
   height: auto !important;
+  -webkit-transition: -webkit-transform 1s ease-in-out;
   transition: transform 1s ease-in-out;
+}
+
+@-webkit-keyframes scaleAnimation {
+  0% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
+  50% {
+    -webkit-transform: scale(1.5);
+    transform: scale(1.5);
+  }
+  100% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
 }
 
 @keyframes scaleAnimation {
   0% {
+    -webkit-transform: scale(1);
     transform: scale(1);
   }
   50% {
+    -webkit-transform: scale(1.5);
     transform: scale(1.5);
   }
   100% {
+    -webkit-transform: scale(1);
     transform: scale(1);
   }
 }
 
 .logo-animate {
+  -webkit-animation: scaleAnimation 5s ease-in-out;
   animation: scaleAnimation 5s ease-in-out;
 }
