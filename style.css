@@ -55,6 +55,15 @@ body, html {
   display: block !important;
 }
 
+.carousel.carousel-wide {
+  width: 900px !important;
+  max-width: 90vw !important;
+}
+
+.carousel.carousel-wide #carousel-image {
+  max-width: 100% !important;
+}
+
 .logo {
     margin-top: 9.8rem !important;
     display: block;

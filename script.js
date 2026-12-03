@@ -44,12 +44,19 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
 
   let currentImageIndex = 0;
+  const carousel = document.querySelector(".carousel");
   const carouselImage = document.getElementById("carousel-image");
   const AUTO_INTERVAL_MS = 45000;
   let autoTimer = null;
 
   function showImage(index) {
     const imagePath = sponsorImages[index];
+    if (carousel) {
+      carousel.classList.toggle(
+        "carousel-wide",
+        imagePath === "./Sponsors/bmw-group.png"
+      );
+    }
     carouselImage.src = imagePath;
 
     carouselImage.onerror = () => {
