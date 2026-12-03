@@ -1,4 +1,4 @@
-var countDownDate = new Date("Apr 26, 2026 17:00:00").getTime();
+var countDownDate = new Date("Dec 6, 2026 17:00:00").getTime();
 var x = setInterval(function () {
   var now = new Date().getTime();
   var distance = countDownDate - now;
@@ -19,25 +19,31 @@ vid.playbackRate = 0.6;
 
 setInterval(() => {
   const logo = document.getElementById("logo");
+  if (!logo) return;
   logo.classList.add("logo-animate");
   setTimeout(() => logo.classList.remove("logo-animate"), 5000);
 }, 30000);
 
 document.addEventListener("DOMContentLoaded", () => {
   const sponsorImages = [
-    "./Sponsors/Sponsor1.png",
-    "./Sponsors/Sponsor2.png",
-    "./Sponsors/Sponsor3.png",
-    "./Sponsors/Sponsor4.png",
-    "./Sponsors/Sponsor5.png",
-    "./Sponsors/Sponsor6.png",
-    "./Sponsors/Sponsor7.png",
-    "./Sponsors/Sponsor8.png",
-    "./Sponsors/Sponsor9.png",
-    "./Sponsors/Sponsor10.png",
+    "./Sponsors/bmw-group.png",
+    "./Sponsors/big-belly.png",
+    "./Sponsors/cartofisserie.png",
+    "./Sponsors/cloudflight.png",
+    "./Sponsors/cluj-startups.png",
+    "./Sponsors/csi.png",
+    "./Sponsors/digital-fullstack.png",
+    "./Sponsors/finshape.png",
+    "./Sponsors/innovation-labs.png",
+    "./Sponsors/jost-romania.png",
+    "./Sponsors/meat-inc.png",
+    "./Sponsors/pfeiffer-vacuum.png",
+    "./Sponsors/saimon.png",
+    "./Sponsors/sas.png",
+    "./Sponsors/spartan.png",
   ];
 
-  let currentImageIndex = 10;
+  let currentImageIndex = 0;
   const carouselImage = document.getElementById("carousel-image");
   const AUTO_INTERVAL_MS = 45000;
   let autoTimer = null;

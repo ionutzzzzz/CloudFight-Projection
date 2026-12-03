@@ -32,14 +32,15 @@ body, html {
 }
 
 .carousel {
+  margin-top: 4rem !important;
   position: absolute;
-  top: 18%;
+  top: 20%;
   left: 50%;
   transform: translate(-50%, 0);
-  max-width: 800px !important; 
-  max-height: 800px !important;
-  min-height: 600px !important;
-  min-width: 600px !important;
+  width: 800px !important;
+  max-width: 85vw !important;
+  height: 48vh !important;
+  max-height: 520px !important;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -48,7 +49,7 @@ body, html {
 }
 
 #carousel-image {
-  max-width: 100% !important;
+  max-width: 650px !important;
   max-height: 100% !important;
   object-fit: contain !important; 
   display: block !important;
@@ -67,7 +68,7 @@ body, html {
     top: 75%;
     left: 50%;
     transform: translate(-50%, -50%);
-    font-size: 6rem;
+    font-size: 5.5rem;
     color: white;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
